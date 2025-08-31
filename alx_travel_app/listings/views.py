@@ -1,3 +1,4 @@
+from .tasks import send_booking_confirmation_email
 from rest_framework import viewsets
 from .models import Listing, Booking
 from .serializers import ListingSerializer, BookingSerializer
@@ -85,3 +86,9 @@ def verify_payment(request):
         return JsonResponse({"status": payment.status})
     else:
         return JsonResponse({"error": response.json()}, status=400)
+
+
+def perform_create(self, serializer):
+    booking = serializer.save()
+    # Trigger Celery task
+    send_booking_confirmation_email.delay(booking.user.email, booking.id)

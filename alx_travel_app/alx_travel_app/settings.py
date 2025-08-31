@@ -153,3 +153,16 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.1/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# Celery settings
+CELERY_BROKER_URL = "amqp://localhost"  # RabbitMQ broker
+CELERY_RESULT_BACKEND = "rpc://"        # or "redis://localhost:6379/0" if you prefer Redis
+
+# Email backend
+EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+EMAIL_HOST = "smtp.gmail.com"
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = "your_email@gmail.com"
+EMAIL_HOST_PASSWORD = "your_password"
+DEFAULT_FROM_EMAIL = "Travel App <your_email@gmail.com>"
